@@ -49,4 +49,8 @@ public class MySequence {
         // 不适用内存屏障写入，而是把写操作延迟一点点，但最终会按顺序执行
         UNSAFE.putOrderedLong(this, VALUE_OFFSET, value);
     }
+
+    public boolean compareAndSet(long expect, long update){
+        return UNSAFE.compareAndSwapLong(this, VALUE_OFFSET, expect, update);
+    }
 }

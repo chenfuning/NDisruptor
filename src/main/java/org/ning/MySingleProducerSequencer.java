@@ -113,6 +113,9 @@ public class MySingleProducerSequencer {
         return new MySequenceBarrier(this.currentProducerSequence,this.myWaitStrategy,new ArrayList<>(Arrays.asList(dependenceSequences)));
     }
 
+    public void addGatingConsumerSequenceList(MySequence... newGatingConsumerSequences){
+        this.gatingConsumerSequenceList.addAll(Arrays.asList(newGatingConsumerSequences));
+    }
     public void addGatingConsumerSequenceList(MySequence newGatingConsumerSequence){
         this.gatingConsumerSequenceList.add(newGatingConsumerSequence);
     }
@@ -121,4 +124,7 @@ public class MySingleProducerSequencer {
         return ringBufferSize;
     }
 
+    public MySequence getCurrentProducerSequence() {
+        return currentProducerSequence;
+    }
 }

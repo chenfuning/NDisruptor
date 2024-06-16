@@ -2,6 +2,8 @@ package org.ning;
 
 import org.ning.waitStrategy.MyWaitStrategy;
 
+import java.util.List;
+
 /**
  *
  */
@@ -65,4 +67,13 @@ public class MyRingBuffer<T> {
     public void addGatingConsumerSequenceList(MySequence consumerSequence){
         this.mySingleProducerSequencer.addGatingConsumerSequenceList(consumerSequence);
     }
+
+    public void addGatingConsumerSequenceList(MySequence... consumerSequences){
+        this.mySingleProducerSequencer.addGatingConsumerSequenceList(consumerSequences);
+    }
+
+    public MySequence getCurrentProducerSequence(){
+        return this.mySingleProducerSequencer.getCurrentProducerSequence();
+    }
+
 }
